@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stand Cruise Statistics – Free Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Stand Cruise Statistics <span class="tag">FREE DEMO</span></h1>
+  <a class="buy" id="buyTop" href="#" target="_blank" rel="noopener">Buy the full version</a>
+</header>
+
+<main>
+  <section class="left">
+    <h2>Variable-radius plots <small>one count per plot</small></h2>
+    <div class="calc">
+      <label>Basal area factor BAF (sq ft/acre per tree)<input id="baf" type="number" min="0" step="any"></label>
+      <label>Confidence level (%)<input id="conf" type="number" min="50" max="99.9" step="any"></label>
+      <label>Trees tallied per plot (comma separated)<textarea id="counts" rows="3" spellcheck="false"></textarea></label>
+    </div>
+
+    <div class="row">
+      <button id="sample" class="ghost">Load sample</button>
+      <button id="clear" class="ghost">Clear</button>
+    </div>
+    <div class="row">
+      <button class="locked" data-feature="Plots needed for a target error">🔒 Plots needed</button>
+      <button class="locked" data-feature="Export and report">🔒 Export report</button>
+      <button class="locked" data-feature="Trees per acre from DBH">🔒 Trees per acre</button>
+    </div>
+    <div id="error" class="error" hidden></div>
+
+    <div class="disc">Estimates only. Statistics assume a random or systematic sample of plots from one stand. Basal area here is the plot count times the BAF. Not a timber cruise, volume estimate or valuation. Check the design with your own cruise manual and your local forest inventory rules.</div>
+  </section>
+
+  <section class="right">
+    <h2>Stand result</h2>
+    <div class="kpi" id="kpi"></div>
+    <div id="chart"></div>
+    <p class="hint">Basal area per acre for each plot. The mean and interval are in the result above.</p>
+    <div id="table"></div>
+  </section>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="box">
+    <h3 id="mTitle"></h3>
+    <p id="mText"></p>
+    <a class="buy" id="buyModal" href="#" target="_blank" rel="noopener">Buy the full version</a>
+    <button id="mClose" class="ghost">Keep using the demo</button>
+  </div>
+</div>
+
+<footer>Free demo: variable-radius plots, one stand, basal area per acre with a confidence interval. Plots needed, trees per acre, DBH, export and saved cruises are in the full version. Everything runs in your browser; nothing is uploaded.</footer>
+<script src="chart.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
