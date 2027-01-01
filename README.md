@@ -1,27 +1,61 @@
-# Stand Cruise Statistics – Free Demo
+# Stand Cruise Statistics - Free Demo
 
-Browser tool for one variable-radius cruise. Enter the basal area factor and the number of trees tallied in each plot, get the stand mean basal area per acre, standard deviation, confidence interval and sampling error. Static HTML/CSS/JS, no backend, works on GitHub Pages. Nothing is uploaded.
+A free browser demo for a variable-radius stand cruise. Enter the basal area factor (BAF) and the number of trees tallied in each plot, and get the stand's mean basal area per acre with standard deviation, standard error, confidence interval and sampling error.
 
-![Demo: plot bars, stand mean and confidence interval](01-demo.png)
+**[Try the free demo](https://tpt-ai.github.io/stand-cruise-statistics/)**
 
-**[Buy the full version](https://tpt12.gumroad.com/l/stand-cruise-statistics)** <!-- placeholder: check the listing exists before publishing; also BUY_URL in app.js -->
+## Screenshots
 
-## What the demo does
-- Basal area per acre for each plot (BAF × trees tallied)
-- Mean, standard deviation, coefficient of variation, standard error
-- Student-t confidence interval at the level you choose (default 95%) and sampling error
+![Demo, desktop view](01-demo.png)
+![Demo after changing the inputs](02-demo-changed.png)
+![Upsell popup on a locked feature](03-demo-upsell.png)
+
+## What it does
+
+- Basal area per acre for each plot (BAF x trees tallied)
+- Mean, standard deviation, coefficient of variation and standard error
+- Student-t confidence interval at your chosen level (default 95%) and sampling error
 - Bar chart of each plot
-- Sample data button
+- Sample data
 
-## Demo limits
+## How to use
+
+1. Load the sample, or enter the BAF and the trees tallied in each plot.
+2. Choose the confidence level (default 95%).
+3. Read the mean basal area per acre and the confidence interval.
+4. Check the bar chart for plot-to-plot variation.
+
+## Free demo and full version
+
+**Free demo includes:**
+
 - Variable-radius tally counts only, no DBH
-- No plots-needed calculation, trees per acre, export or saved cruises. Those buttons are locked and show an upsell popup.
+- No plots-needed calculation, trees per acre, export or saved cruises
 
-## Full version
-Adds variable-radius and fixed-area plots, DBH per tree (trees per acre from the Bitterlich factor), finite population correction, plots needed for a target error, CSV export, print-to-PDF and saved cruises in your browser.
+**Full version adds:**
 
-## Run
-Open `index.html` in a browser, or `python -m http.server` and visit http://localhost:8000.
+- Variable-radius and fixed-area plots
+- DBH per tree, with trees per acre from the BAF
+- Finite population correction and plots needed for a target error
+- CSV export, print-to-PDF and saved cruises in your browser
+
+## Get the full version
+
+**Full version coming soon on Gumroad.** <!-- UPDATE WHEN LISTED: replace this line with [Buy the full version](URL) using the listing's real URL; the expected slug is the repo name. Not live as of 2027-01-01. -->
+
+## Formulas and assumptions
+
+- Plot basal area per acre = BAF x trees tallied.
+- Standard error = SD / sqrt(n); confidence interval = mean plus or minus t x standard error, with n - 1 degrees of freedom.
+- Full version: tree basal area (sq ft) = 0.005454 x DBH^2 (inches); trees per acre = BAF / tree basal area.
+
+## Privacy
+
+Everything runs in your browser. Nothing you enter is uploaded, sent to a server or saved.
+
+## Run locally
+
+Open `index.html` in a browser (no build step), or run `python -m http.server` in this folder and visit http://localhost:8000.
 
 ## Licence
 
@@ -30,4 +64,5 @@ Dual-licensed under MIT OR Apache-2.0. See [LICENSE](LICENSE), [LICENSE-MIT](LIC
 The paid full version is sold separately on Gumroad and is not covered by this licence.
 
 ## Disclaimer
-Estimates only. Statistics assume a random or systematic sample from one stand. Not a timber cruise, volume estimate or valuation. Check the design against your own cruise manual and local inventory rules.
+
+Statistics assume a random or systematic sample from one stand. Estimates only, not a timber cruise, volume estimate or valuation. Check the design against your cruise manual and local inventory rules.
